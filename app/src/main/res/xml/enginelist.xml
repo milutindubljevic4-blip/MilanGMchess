@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<enginelist>
+    <engine
+        name="MilanGMchees 0.4"
+        filename="libmilangmchees.so"
+        target="arm64-v8a"
+        packageName="com.milangmchess.oex"
+        versionCode="1" />
+</enginelist>

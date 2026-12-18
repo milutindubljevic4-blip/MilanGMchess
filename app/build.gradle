@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.milangmchess.oex'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.milangmchess.oex"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "0.4"
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    buildTypes { debug { minifyEnabled false } }
+    packaging { jniLibs { useLegacyPackaging true } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:label="MilanGMchees"
+        android:extractNativeLibs="true"
+        android:allowBackup="false">
+        <activity
+            android:name=".DummyActivity"
+            android:exported="true"
+            android:label="MilanGMchees">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="intent.chess.provider.ENGINE" />
+            </intent-filter>
+            <meta-data
+                android:name="chess.provider.engine.authority"
+                android:value="com.milangmchess.oex.EngineProvider" />
+        </activity>
+        <provider
+            android:name=".EngineProvider"
+            android:authorities="com.milangmchess.oex.EngineProvider"
+            android:exported="true" />
+    </application>
+</manifest>
