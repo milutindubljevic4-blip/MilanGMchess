@@ -461,7 +461,7 @@ std::string move_to_uci(uint32_t m) {
     s += char('1' + (f / 8));
     s += char('a' + (t % 8));
     s += char('1' + (t / 8));
-    if (pr) s += " pnbrqk"[pr];
+    if (pr >= 1 && pr <= 5) s += " pnbrqk"[pr];
     return s;
 }
 
