@@ -736,6 +736,9 @@ int negamax(Board& b, int depth, int alpha, int beta, int ply, bool allow_null =
     if (in_chk) depth++;
     if (depth <= 0) return quiescence(b, alpha, beta, ply);
 
+        alpha = std::max(alpha, -MATE + ply);
+        beta  = std::min(beta, MATE - ply);
+        if (alpha >= beta) return alpha;
     int orig_alpha = alpha;
     TTEntry& tte = tt[b.hash & TT_MASK];
     uint32_t tt_move = 0;
