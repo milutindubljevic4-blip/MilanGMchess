@@ -500,7 +500,8 @@ struct SimpleNNUE {
         f.read(reinterpret_cast<char*>(b1.data()), b1.size() * sizeof(int16_t));
         f.read(reinterpret_cast<char*>(w2.data()), w2.size() * sizeof(int16_t));
         f.read(reinterpret_cast<char*>(&b2), sizeof(int32_t));
-        loaded = static_cast<bool>(f);
+        if (!f) { w1.clear(); b1.clear(); w2.clear(); loaded = false; return false; }
+        loaded = true;
         return loaded;
     }
 
