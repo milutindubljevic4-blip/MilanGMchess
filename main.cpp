@@ -814,7 +814,9 @@ int negamax(Board& b, int depth, int alpha, int beta, int ply, bool allow_null =
                 if (is_quiet && ply < MAX_PLY) {
                     killer_moves[ply][1] = killer_moves[ply][0];
                     killer_moves[ply][0] = m;
-                    history_moves[b.side][m_from(m)][m_to(m)] += depth * depth;
+                                int h_bonus = depth * depth;
+                                int &h_entry = history_moves[b.side][m_from(m)][m_to(m)];
+                                h_entry += h_bonus - (h_entry * h_bonus) / 16000;
                 }
                 break;
             }
