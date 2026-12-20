@@ -910,6 +910,17 @@ uint32_t search_best(Board& b, int max_depth, int64_t movetime_ms) {
 
         if (time_limit_ms > 0 && elapsed > time_limit_ms / 2) break;
     }
+    if (!best_move) {
+        MoveList root_list;
+        b.generate_moves(root_list);
+        for (int i = 0; i < root_list.count; i++) {
+            Board copy = b;
+            if (copy.make_move(root_list.moves[i])) {
+                best_move = root_list.moves[i];
+                break;
+            }
+        }
+    }
     return best_move;
 }
 
