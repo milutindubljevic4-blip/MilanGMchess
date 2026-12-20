@@ -762,13 +762,15 @@ int negamax(Board& b, int depth, int alpha, int beta, int ply, bool allow_null =
         if (static_eval - 120 * depth >= beta) return static_eval;
     }
 
-    if (allow_null && !in_chk && depth >= 3 && ply > 0) {
+    if (allow_null && !in_chk && depth >= 3 && ply > 0 && beta < MATE - 100 && alpha > -MATE + 100) {
         U64 non_pawn = b.occupancies[b.side] ^ b.pieces[b.side][PAWN] ^ b.pieces[b.side][KING];
         if (non_pawn) {
             Board null_b = b;
             null_b.make_null();
+            int r = 3 + (depth >= 6 ? 1 : 0);
+            if (r >= depth) r = depth - 1;
             if (rep_idx < 511) rep_table[rep_idx++] = null_b.hash;
-            int score = -negamax(null_b, depth - 3, -beta, -beta + 1, ply + 1, false);
+            int score = -negamax(null_b, depth - r, -beta, -beta + 1, ply + 1, false);
             if (rep_idx > 0) rep_idx--;
             if (stop_search) return 0;
             if (score >= beta && score < MATE - 100) return beta;
