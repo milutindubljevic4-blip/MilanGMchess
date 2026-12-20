@@ -828,13 +828,13 @@ int negamax(Board& b, int depth, int alpha, int beta, int ply, bool allow_null =
 
         if (tte.key == 0 || tte.key == b.hash || depth >= tte.depth) {
             tte.key = b.hash;
+            if (best_move) tte.move = best_move;
+            tte.score = (int16_t)score_to_tt(best_score, ply);
+            tte.depth = (int8_t)depth;
+            if (best_score <= orig_alpha) tte.flag = TT_ALPHA;
+            else if (best_score >= beta) tte.flag = TT_BETA;
+            else tte.flag = TT_EXACT;
         }
-    tte.move = best_move;
-    tte.score = (int16_t)score_to_tt(best_score, ply);
-    tte.depth = (int8_t)depth;
-    if (best_score <= orig_alpha) tte.flag = TT_ALPHA;
-    else if (best_score >= beta) tte.flag = TT_BETA;
-    else tte.flag = TT_EXACT;
 
     return best_score;
 }
