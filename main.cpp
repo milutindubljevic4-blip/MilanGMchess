@@ -461,7 +461,10 @@ std::string move_to_uci(uint32_t m) {
     s += char('1' + (f / 8));
     s += char('a' + (t % 8));
     s += char('1' + (t / 8));
-    if (pr >= 1 && pr <= 5) s += " pnbrqk"[pr];
+    if (pr == KNIGHT) s += 'n';
+    else if (pr == BISHOP) s += 'b';
+    else if (pr == ROOK) s += 'r';
+    else if (pr == QUEEN) s += 'q';
     return s;
 }
 
