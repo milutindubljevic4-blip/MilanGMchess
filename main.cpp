@@ -826,7 +826,9 @@ int negamax(Board& b, int depth, int alpha, int beta, int ply, bool allow_null =
         return 0;
     }
 
-    tte.key = b.hash;
+        if (tte.key == 0 || tte.key == b.hash || depth >= tte.depth) {
+            tte.key = b.hash;
+        }
     tte.move = best_move;
     tte.score = (int16_t)score_to_tt(best_score, ply);
     tte.depth = (int8_t)depth;
@@ -932,6 +934,7 @@ void uci_loop(Board& board) {
         } else if (cmd == "ucinewgame") {
             std::fill(tt.begin(), tt.end(), TTEntry{0, 0, 0, 0, 0});
             std::memset(history_moves, 0, sizeof(history_moves));
+        std::memset(killer_moves, 0, sizeof(killer_moves));
             board.parse_fen(START_FEN);
             rep_idx = 0;
             rep_table[rep_idx++] = board.hash;
