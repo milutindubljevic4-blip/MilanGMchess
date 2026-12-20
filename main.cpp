@@ -881,10 +881,6 @@ uint32_t search_best(Board& b, int max_depth, int64_t movetime_ms) {
         } else {
             score = negamax(b, d, -INF, INF, 0, false);
         }
-            }
-        } else {
-            score = negamax(b, d, -INF, INF, 0, false);
-        }
         if (stop_search && d > 1) break;
         prev_score = score;
 
