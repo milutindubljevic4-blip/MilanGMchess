@@ -841,7 +841,7 @@ int negamax(Board& b, int depth, int alpha, int beta, int ply, bool allow_null =
         return 0;
     }
 
-        if (tte.key == 0 || tte.key == b.hash || depth >= tte.depth) {
+        if (!stop_search && (tte.key == 0 || tte.key == b.hash || depth >= tte.depth)) {
             tte.key = b.hash;
             if (best_move) tte.move = best_move;
             tte.score = (int16_t)score_to_tt(best_score, ply);
