@@ -706,17 +706,22 @@ int quiescence(Board& b, int alpha, int beta, int ply) {
     if ((++nodes_searched & 2047) == 0) check_time();
     if (stop_search) return 0;
 
+    bool in_check = b.in_check();
     int stand_pat = evaluate(b);
-    if (stand_pat >= beta) return beta;
-    if (alpha < stand_pat) alpha = stand_pat;
+    if (!in_check) {
+        if (stand_pat >= beta) return beta;
+        if (alpha < stand_pat) alpha = stand_pat;
+        if (stand_pat + 1100 < alpha && std::abs(alpha) < MATE - 200) return alpha;
+    }
 
     MoveList list;
     b.generate_moves(list, true);
     sort_moves(b, list, 0, ply);
 
     for (int i = 0; i < list.count; i++) {
+        uint32_t move = list.moves[i];
         Board copy = b;
-        if (!copy.make_move(list.moves[i])) continue;
+        if (!copy.make_move(move)) continue;
         int score = -quiescence(copy, -beta, -alpha, ply + 1);
         if (stop_search) return 0;
         if (score >= beta) return beta;
