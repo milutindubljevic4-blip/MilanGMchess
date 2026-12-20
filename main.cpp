@@ -856,12 +856,31 @@ uint32_t search_best(Board& b, int max_depth, int64_t movetime_ms) {
 
     for (int d = 1; d <= max_depth; d++) {
         int score;
-        if (d >= 4) {
-            int alpha = prev_score - 50;
-            int beta = prev_score + 50;
-            score = negamax(b, d, alpha, beta, 0, false);
-            if (!stop_search && (score <= alpha || score >= beta)) {
-                score = negamax(b, d, -INF, INF, 0, false);
+        if (d >= 4 && std::abs(prev_score) < MATE - 200) {
+            int delta = 35;
+            int alpha = prev_score - delta;
+            int beta  = prev_score + delta;
+            while (!stop_search) {
+                score = negamax(b, d, alpha, beta, 0, false);
+                if (stop_search) break;
+                if (score <= alpha) {
+                    beta = (alpha + beta) / 2;
+                    alpha = std::max(-INF, prev_score - delta);
+                    delta *= 2;
+                } else if (score >= beta) {
+                    beta = std::min(INF, prev_score + delta);
+                    delta *= 2;
+                } else {
+                    break;
+                }
+                if (delta > 500) {
+                    score = negamax(b, d, -INF, INF, 0, false);
+                    break;
+                }
+            }
+        } else {
+            score = negamax(b, d, -INF, INF, 0, false);
+        }
             }
         } else {
             score = negamax(b, d, -INF, INF, 0, false);
